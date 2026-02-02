@@ -1,0 +1,351 @@
+.blind-box-draw {
+	position: relative;
+	padding: 40px 20px;
+	min-height: 100vh;
+}
+.draw-header {
+	position: relative;
+	margin-bottom: 50px;
+	text-align: center;
+}
+.back-button {
+	position: absolute;
+	left: 20px;
+	top: 0;
+	padding: 12px 24px;
+	border: none;
+	border-radius: 10px;
+	background: white;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	font-weight: bold;
+	font-size: 1rem;
+	transition: all 0.3s ease;
+}
+.back-button:hover {
+	box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+	transform: translateY(-2px);
+}
+.draw-title {
+	margin-bottom: 10px;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+	font-size: 2.5rem;
+	color: white;
+	animation: fadeInDown 0.6s ease;
+}
+.draw-subtitle {
+	font-size: 1.2rem;
+	color: rgba(255, 255, 255, 0.95);
+	animation: fadeInUp 0.6s ease;
+}
+.boxes-container {
+	display: grid;
+	margin: 0 auto 40px;
+	max-width: 900px;
+	animation: fadeIn 0.8s ease;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 30px;
+}
+.mystery-box {
+	display: flex;
+	overflow: hidden;
+	position: relative;
+	justify-content: center;
+	align-items: center;
+	border: 4px solid;
+	border-radius: 20px;
+	background: white;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+	transition: all 0.3s ease;
+	aspect-ratio: 1;
+}
+.mystery-box:hover:not(.opened) {
+	box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+	transform: scale(1.05) translateY(-5px);
+}
+.mystery-box.selected {
+	animation: shake 0.5s ease-in-out;
+}
+.mystery-box.opened {
+	background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+	opacity: 0.6;
+	cursor: not-allowed !important;
+}
+.box-front {
+	text-align: center;
+}
+.box-icon-large {
+	margin-bottom: 10px;
+	font-size: 5rem;
+	animation: bounce 2s infinite;
+}
+.box-number {
+	font-weight: bold;
+	font-size: 1.5rem;
+	color: #666;
+}
+.box-opened {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+.opened-icon {
+	font-size: 4rem;
+	animation: spin 1s ease-out;
+}
+.reward-modal {
+	display: flex;
+	position: fixed;
+	left: 0;
+	right: 0;
+	top: 0;
+	bottom: 0;
+	z-index: 1000;
+	justify-content: center;
+	align-items: center;
+	background: rgba(0, 0, 0, 0.8);
+	animation: fadeIn 0.3s ease;
+}
+.reward-content {
+	position: relative;
+	animation: zoomIn 0.5s ease;
+}
+.reward-glow {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	border-radius: 50%;
+	width: 500px;
+	height: 500px;
+	background: radial-gradient(circle, rgba(255, 255, 255, 0.3), transparent);
+	pointer-events: none;
+	transform: translate(-50%, -50%);
+	animation: pulse 2s infinite;
+}
+.reward-card {
+	position: relative;
+	z-index: 1;
+	padding: 50px;
+	border-radius: 30px;
+	min-width: 400px;
+	background: white;
+	box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+	text-align: center;
+}
+.reward-card.legendary {
+	background: linear-gradient(135deg, #ffd700, #ffed4e);
+	box-shadow: 0 20px 60px rgba(255, 215, 0, 0.6);
+}
+.reward-card.epic {
+	background: linear-gradient(135deg, #a855f7, #c084fc);
+	box-shadow: 0 20px 60px rgba(168, 85, 247, 0.6);
+}
+.reward-card.rare {
+	background: linear-gradient(135deg, #3b82f6, #60a5fa);
+	box-shadow: 0 20px 60px rgba(59, 130, 246, 0.6);
+}
+.reward-card.common {
+	background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+	box-shadow: 0 20px 60px rgba(148, 163, 184, 0.6);
+}
+.reward-card.secret {
+	background: linear-gradient(135deg, #fbbf24, #fcd34d, #fde68a);
+	box-shadow: 0 20px 60px rgba(251, 191, 36, 0.8);
+	animation: secretShine 2s ease-in-out infinite;
+}
+.congratulations {
+	margin-bottom: 30px;
+	font-size: 2rem;
+	color: #333;
+	animation: bounceIn 0.8s ease;
+}
+.reward-icon-large {
+	margin-bottom: 20px;
+	font-size: 8rem;
+	animation: rotateIn 0.8s ease;
+}
+.reward-name-large {
+	margin-bottom: 20px;
+	font-size: 2.5rem;
+	color: #1f2937;
+}
+.rarity-badge {
+	display: inline-block;
+	margin-bottom: 30px;
+	padding: 10px 30px;
+	border-radius: 20px;
+	text-transform: uppercase;
+	font-weight: bold;
+	font-size: 1.2rem;
+	color: white;
+}
+.rarity-badge.legendary {
+	background: #ff8c00;
+}
+.rarity-badge.epic {
+	background: #7c3aed;
+}
+.rarity-badge.rare {
+	background: #2563eb;
+}
+.rarity-badge.common {
+	background: #64748b;
+}
+.rarity-badge.secret {
+	background: linear-gradient(135deg, #f59e0b, #d97706);
+	animation: secretGlow 2s ease-in-out infinite;
+}
+.reward-actions {
+	display: flex;
+	gap: 15px;
+	justify-content: center;
+}
+.action-button {
+	padding: 15px 30px;
+	border: none;
+	border-radius: 12px;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	font-weight: bold;
+	font-size: 1.1rem;
+	transition: all 0.3s ease;
+}
+.action-button.primary {
+	background: linear-gradient(135deg, #667eea, #764ba2);
+	color: white;
+}
+.action-button.secondary {
+	border: 2px solid #667eea;
+	background: white;
+	color: #333;
+}
+.action-button:hover {
+	box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+	transform: translateY(-2px);
+}
+.hint-text {
+	text-align: center;
+	text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+	font-size: 1.3rem;
+	color: white;
+	animation: pulse 2s infinite;
+}
+@keyframes shake {
+	0%, 100% { transform: translateX(0) scale(1.05); }
+	25% { transform: translateX(-10px) rotate(-5deg) scale(1.05); }
+	75% { transform: translateX(10px) rotate(5deg) scale(1.05); }
+}
+@keyframes bounce {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-10px); }
+}
+@keyframes spin {
+	from { transform: rotate(0deg) scale(0); }
+	to { transform: rotate(360deg) scale(1); }
+}
+@keyframes fadeIn {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes zoomIn {
+	from {
+		opacity: 0;
+		transform: scale(0.5);
+	}
+	to {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+@keyframes bounceIn {
+	0% {
+		opacity: 0;
+		transform: scale(0.3);
+	}
+	50% {
+		transform: scale(1.05);
+	}
+	100% {
+		opacity: 1;
+		transform: scale(1);
+	}
+}
+@keyframes rotateIn {
+	from {
+		opacity: 0;
+		transform: rotate(-200deg) scale(0);
+	}
+	to {
+		opacity: 1;
+		transform: rotate(0) scale(1);
+	}
+}
+@keyframes pulse {
+	0%, 100% { opacity: 1; transform: scale(1); }
+	50% { opacity: 0.8; transform: scale(1.05); }
+}
+@keyframes secretShine {
+	0%, 100% {
+		box-shadow: 0 20px 60px rgba(251, 191, 36, 0.8);
+	}
+	50% {
+		box-shadow: 0 25px 80px rgba(251, 191, 36, 1);
+	}
+}
+@keyframes secretGlow {
+	0%, 100% {
+		text-shadow: 0 0 5px rgba(255, 255, 255, 0.5);
+	}
+	50% {
+		text-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+	}
+}
+@media (max-width: 768px) {
+	.boxes-container {
+		grid-template-columns: repeat(2, 1fr);
+		gap: 20px;
+	}
+	.back-button {
+		position: static;
+		margin-bottom: 20px;
+	}
+	.draw-title {
+		font-size: 2rem;
+	}
+	.reward-card {
+		padding: 30px;
+		min-width: 90vw;
+	}
+	.reward-icon-large {
+		font-size: 5rem;
+	}
+	.reward-name-large {
+		font-size: 1.8rem;
+	}
+	.reward-actions {
+		flex-direction: column;
+	}
+	.action-button {
+		width: 100%;
+	}
+}

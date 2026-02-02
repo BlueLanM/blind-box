@@ -1,0 +1,210 @@
+.blind-box-list {
+	padding: 40px 20px;
+	min-height: 100vh;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.title {
+	margin-bottom: 10px;
+	text-align: center;
+	text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+	font-size: 3rem;
+	color: white;
+	animation: fadeInDown 0.8s ease;
+}
+.subtitle {
+	margin-bottom: 40px;
+	text-align: center;
+	font-size: 1.2rem;
+	color: rgba(255, 255, 255, 0.9);
+	animation: fadeInUp 0.8s ease;
+}
+.box-grid {
+	display: grid;
+	margin: 0 auto;
+	max-width: 1400px;
+	animation: fadeIn 1s ease;
+	grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+	gap: 30px;
+}
+.box-card {
+	padding: 30px;
+	border: 3px solid transparent;
+	border-radius: 20px;
+	background: white;
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	transition: all 0.3s ease;
+}
+.box-card:hover {
+	box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+	transform: translateY(-10px) scale(1.02);
+}
+.box-icon {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	margin: 0 auto 20px;
+	border-radius: 50%;
+	width: 100px;
+	height: 100px;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+	font-size: 3.5rem;
+	animation: pulse 2s infinite;
+}
+.box-name {
+	margin-bottom: 10px;
+	text-align: center;
+	font-size: 1.8rem;
+	color: #333;
+}
+.box-description {
+	margin-bottom: 20px;
+	text-align: center;
+	font-size: 1rem;
+	color: #666;
+}
+.rewards-preview {
+	margin-bottom: 20px;
+	padding: 15px;
+	border-radius: 12px;
+	background: #f8f9fa;
+}
+.rewards-title {
+	margin-bottom: 10px;
+	font-weight: bold;
+	font-size: 1.1rem;
+	color: #333;
+}
+.rewards-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+.reward-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 12px;
+	border-radius: 8px;
+	transition: all 0.3s ease;
+}
+.reward-item:hover {
+	transform: translateX(5px);
+}
+.reward-item.legendary {
+	border-left: 4px solid #ff8c00;
+	background: linear-gradient(135deg, #ffd700, #ffed4e);
+}
+.reward-item.epic {
+	border-left: 4px solid #7c3aed;
+	background: linear-gradient(135deg, #a855f7, #c084fc);
+}
+.reward-item.rare {
+	border-left: 4px solid #2563eb;
+	background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+.reward-item.common {
+	border-left: 4px solid #64748b;
+	background: linear-gradient(135deg, #94a3b8, #cbd5e1);
+}
+.reward-item.secret {
+	border-left: 4px solid #f59e0b;
+	background: linear-gradient(135deg, #fbbf24, #fcd34d);
+	animation: secretGlow 2s ease-in-out infinite;
+}
+.reward-icon {
+	font-size: 1.5rem;
+}
+.reward-name {
+	flex: 1;
+	font-weight: 500;
+	color: #1f2937;
+}
+.reward-prob {
+	font-weight: bold;
+	font-size: 0.9rem;
+	color: #1f2937;
+}
+.select-button {
+	padding: 15px;
+	border: none;
+	border-radius: 12px;
+	width: 100%;
+	box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+	cursor: pointer;
+	font-weight: bold;
+	font-size: 1.1rem;
+	color: white;
+	transition: all 0.3s ease;
+}
+.select-button:hover {
+	box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+	transform: scale(1.05);
+}
+.loading-container {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	min-height: 100vh;
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+.loading-spinner {
+	font-size: 2rem;
+	color: white;
+	animation: pulse 1.5s infinite;
+}
+@keyframes fadeIn {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+@keyframes fadeInDown {
+	from {
+		opacity: 0;
+		transform: translateY(-30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes fadeInUp {
+	from {
+		opacity: 0;
+		transform: translateY(30px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+@keyframes pulse {
+	0%, 100% {
+		transform: scale(1);
+	}
+	50% {
+		transform: scale(1.05);
+	}
+}
+@keyframes secretGlow {
+	0%, 100% {
+		box-shadow: 0 0 5px rgba(245, 158, 11, 0.5);
+	}
+	50% {
+		box-shadow: 0 0 15px rgba(245, 158, 11, 0.8);
+	}
+}
+@media (max-width: 768px) {
+	.box-grid {
+		grid-template-columns: 1fr;
+	}
+	.title {
+		font-size: 2rem;
+	}
+	.subtitle {
+		font-size: 1rem;
+	}
+}

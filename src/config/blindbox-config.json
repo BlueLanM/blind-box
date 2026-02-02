@@ -1,0 +1,62 @@
+{
+  "blindBoxTypes": [
+    {
+      "id": 1,
+      "name": "LABUBU",
+      "description": "心动马卡龙系列",
+      "icon": "🎁",
+      "color": "#FF6B6B",
+      "rewards": [
+        {
+          "id": 1,
+          "name": "芝麻豆豆",
+          "icon": "🤎",
+          "rarity": "common",
+          "probability": "1:6"
+        },
+        {
+          "id": 2,
+          "name": "豆乳哆哆",
+          "icon": "🤍",
+          "rarity": "common",
+          "probability": "1:6"
+        },
+        {
+          "id": 3,
+          "name": "荔枝莓莓",
+          "icon": "💗",
+          "rarity": "common",
+          "probability": "1:6"
+        },
+        {
+          "id": 4,
+          "name": "青提果果",
+          "icon": "💚",
+          "rarity": "common",
+          "probability": "1:6"
+        },
+        {
+          "id": 5,
+          "name": "海盐椰椰",
+          "icon": "🩵",
+          "rarity": "common",
+          "probability": "1:6"
+        },
+        {
+          "id": 6,
+          "name": "太妃糖糖",
+          "icon": "🧡",
+          "rarity": "common",
+          "probability": "1:6"
+        },
+        {
+          "id": 7,
+          "name": "栗子可可",
+          "icon": "💛",
+          "rarity": "secret",
+          "probability": "1:72"
+        }
+      ]
+    }
+  ]
+}
